@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BTS SIO SISR — Fiches de Révision</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink:       #0f1923;
+      --ink-soft:  #3d4f5c;
+      --ink-muted: #8a9baa;
+      --paper:     #f7f5f0;
+      --paper-2:   #ffffff;
+      --rule:      #e2ddd6;
+      --blue:      #1a3a5c;
+      --blue-mid:  #2d6096;
+      --gold:      #c8922a;
+      --red:       #b94040;
+      --green:     #2d6e55;
+      --teal:      #1e6a6a;
+      --purple:    #5a3e7a;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 400;
+      line-height: 1.6;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── TOPBAR ── */
+    .topbar {
+      background: var(--ink);
+      color: #fff;
+      padding: 10px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.5px;
+    }
+    .topbar-left { opacity: 0.5; }
+    .topbar-right { opacity: 0.7; }
+
+    /* ── HEADER ── */
+    header {
+      background: var(--paper-2);
+      border-bottom: 1px solid var(--rule);
+      padding: 64px 48px 56px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 40px;
+      align-items: end;
+    }
+
+    .header-eyebrow {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--blue-mid);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .header-eyebrow::before {
+      content: '';
+      display: block;
+      width: 28px;
+      height: 1px;
+      background: var(--blue-mid);
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.6rem, 4.5vw, 4.2rem);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.5px;
+      color: var(--ink);
+      margin-bottom: 20px;
+    }
+    h1 em {
+      font-style: italic;
+      color: var(--blue);
+    }
+
+    .header-intro {
+      font-size: 15px;
+      color: var(--ink-soft);
+      max-width: 520px;
+      line-height: 1.75;
+    }
+
+    .header-stats {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      border-left: 1px solid var(--rule);
+      padding-left: 40px;
+      align-self: center;
+    }
+    .stat-item {
+      padding: 18px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    .stat-item:last-child { border-bottom: none; }
+    .stat-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      font-weight: 600;
+      color: var(--blue);
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 11px;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-family: 'DM Mono', monospace;
+      margin-top: 4px;
+    }
+
+    /* ── NAV TABS ── */
+    .nav-tabs {
+      background: var(--paper-2);
+      border-bottom: 1px solid var(--rule);
+      padding: 0 48px;
+      display: flex;
+      gap: 0;
+      overflow-x: auto;
+    }
+    .nav-tab {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      padding: 16px 20px;
+      border-bottom: 2px solid transparent;
+      cursor: pointer;
+      transition: all 0.2s;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+    .nav-tab:hover { color: var(--ink); }
+    .nav-tab.active {
+      color: var(--blue);
+      border-bottom-color: var(--blue);
+    }
+
+    /* ── MAIN ── */
+    main {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 64px 48px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 40px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .section-title-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .section-count {
+      font-family: 'DM Mono', monospace;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    /* ── CARDS ── */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      background: var(--rule);
+      border: 1px solid var(--rule);
+    }
+
+    .card {
+      background: var(--paper-2);
+      padding: 36px 32px;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      transition: background 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%;
+      height: 3px;
+      background: var(--card-accent, var(--blue));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .card:hover {
+      background: var(--paper);
+    }
+    .card:hover::before { transform: scaleX(1); }
+
+    .card-discipline {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--card-accent, var(--blue));
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .card-discipline::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--rule);
+    }
+
+    .card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 12px;
+      line-height: 1.3;
+    }
+
+    .card-desc {
+      font-size: 13.5px;
+      color: var(--ink-soft);
+      line-height: 1.7;
+      flex: 1;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid var(--rule);
+    }
+
+    .card-badge {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 1px;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+    }
+
+    .card-link {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--card-accent, var(--blue));
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      letter-spacing: 0.3px;
+      transition: gap 0.2s;
+    }
+    .card:hover .card-link { gap: 10px; }
+    .card-link svg { width: 14px; height: 14px; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--ink);
+      color: rgba(255,255,255,0.4);
+      padding: 36px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    footer strong { color: rgba(255,255,255,0.8); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1024px) {
+      .cards-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 768px) {
+      .topbar, header, .nav-tabs, main, footer { padding-left: 24px; padding-right: 24px; }
+      header { grid-template-columns: 1fr; }
+      .header-stats { border-left: none; padding-left: 0; border-top: 1px solid var(--rule); padding-top: 28px; flex-direction: row; gap: 32px; flex-wrap: wrap; }
+      .stat-item { border-bottom: none; padding: 0; }
+      .cards-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="topbar">
+  <span class="topbar-left">BTS SIO — Option SISR</span>
+  <span class="topbar-right">Révisions · 2025</span>
+</div>
+
+<header>
+  <div class="header-content">
+    <div class="header-eyebrow">Fiches de révision</div>
+    <h1>Mes révisions<br><em>BTS SIO SISR</em></h1>
+    <p class="header-intro">
+      Toutes les matières du BTS SIO option SISR organisées par discipline.
+      Chaque section regroupe les thèmes clés du programme et tes fiches personnelles.
+    </p>
+  </div>
+  <div class="header-stats">
+    <div class="stat-item">
+      <div class="stat-number">6</div>
+      <div class="stat-label">Matières</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">0</div>
+      <div class="stat-label">Fiches</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">2</div>
+      <div class="stat-label">Années</div>
+    </div>
+  </div>
+</header>
+
+<nav class="nav-tabs">
+  <a class="nav-tab active" href="index.html">Toutes les matières</a>
+  <a class="nav-tab" href="pages/cge.html">CGE</a>
+  <a class="nav-tab" href="pages/maths.html">Mathématiques</a>
+  <a class="nav-tab" href="pages/anglais.html">Anglais</a>
+  <a class="nav-tab" href="pages/cybersecurite.html">Cybersécurité</a>
+  <a class="nav-tab" href="pages/cejm.html">CEJM</a>
+  <a class="nav-tab" href="pages/sisr.html">SISR</a>
+</nav>
+
+<main>
+  <div class="section-header">
+    <span class="section-title-text">Toutes les matières</span>
+    <span class="section-count">6 modules</span>
+  </div>
+
+  <div class="cards-grid">
+
+    <a href="pages/cge.html" class="card" style="--card-accent: #7c3aed;">
+      <div class="card-discipline">Enseignement général</div>
+      <div class="card-title">Culture Générale &amp; Expression</div>
+      <p class="card-desc">Synthèse de documents, expression écrite et orale, argumentation et méthodologie rédactionnelle.</p>
+      <div class="card-footer">
+        <span class="card-badge">CGE</span>
+        <span class="card-link">Consulter <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+      </div>
+    </a>
+
+    <a href="pages/maths.html" class="card" style="--card-accent: #059669;">
+      <div class="card-discipline">Enseignement technique</div>
+      <div class="card-title">Mathématiques pour l'Informatique</div>
+      <p class="card-desc">Logique binaire, algèbre de Boole, probabilités, statistiques et fondements de la cryptographie.</p>
+      <div class="card-footer">
+        <span class="card-badge">MATH</span>
+        <span class="card-link">Consulter <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+      </div>
+    </a>
+
+    <a href="pages/anglais.html" class="card" style="--card-accent: #0369a1;">
+      <div class="card-discipline">Langue vivante</div>
+      <div class="card-title">Anglais</div>
+      <p class="card-desc">Vocabulaire IT, compréhension de documentation technique, expression écrite et orale professionnelle.</p>
+      <div class="card-footer">
+        <span class="card-badge">LV1</span>
+        <span class="card-link">Consulter <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+      </div>
+    </a>
+
+    <a href="pages/cybersecurite.html" class="card" style="--card-accent: #b91c1c;">
+      <div class="card-discipline">Enseignement technique</div>
+      <div class="card-title">Cybersécurité</div>
+      <p class="card-desc">Pare-feu, VPN, chiffrement, PKI, types d'attaques et durcissement des systèmes d'information.</p>
+      <div class="card-footer">
+        <span class="card-badge">CYBER</span>
+        <span class="card-link">Consulter <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+      </div>
+    </a>
+
+    <a href="pages/cejm.html" class="card" style="--card-accent: #c2710c;">
+      <div class="card-discipline">Juridique &amp; Économique</div>
+      <div class="card-title">CEJM</div>
+      <p class="card-desc">Culture économique, juridique &amp; managériale. RGPD, droit du numérique, économie et management.</p>
+      <div class="card-footer">
+        <span class="card-badge">CEJM</span>
+        <span class="card-link">Consulter <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+      </div>
+    </a>
+
+    <a href="pages/sisr.html" class="card" style="--card-accent: #1a3a5c;">
+      <div class="card-discipline">Option principale</div>
+      <div class="card-title">SISR — Solutions d'Infrastructure</div>
+      <p class="card-desc">Systèmes &amp; réseaux, administration, virtualisation, services réseau et supervision des infrastructures.</p>
+      <div class="card-footer">
+        <span class="card-badge">SISR</span>
+        <span class="card-link">Consulter <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+      </div>
+    </a>
+
+  </div>
+</main>
+
+<footer>
+  <span><strong>BTS SIO SISR</strong> — Fiches de révision</span>
+  <span>Mis à jour en 2025</span>
+</footer>
+
+</body>
+</html>

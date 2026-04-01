@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SISR — Solutions d'Infrastructure — BTS SIO SISR</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink:       #0f1923;
+      --ink-soft:  #3d4f5c;
+      --ink-muted: #8a9baa;
+      --paper:     #f7f5f0;
+      --paper-2:   #ffffff;
+      --rule:      #e2ddd6;
+      --accent:    #1a3a5c;
+    }
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 400;
+      line-height: 1.6;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+    .topbar {
+      background: var(--ink);
+      color: rgba(255,255,255,0.5);
+      padding: 10px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.5px;
+    }
+    .topbar strong { color: rgba(255,255,255,0.85); }
+    nav.breadcrumb {
+      background: var(--paper-2);
+      border-bottom: 1px solid var(--rule);
+      padding: 14px 48px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+    }
+    nav.breadcrumb a {
+      color: var(--ink-muted);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+    nav.breadcrumb a:hover { color: var(--accent); }
+    nav.breadcrumb .sep { color: var(--rule); font-size: 16px; }
+    nav.breadcrumb .current { color: var(--ink); font-weight: 500; }
+    .page-tabs {
+      background: var(--paper-2);
+      border-bottom: 1px solid var(--rule);
+      padding: 0 48px;
+      display: flex;
+      gap: 0;
+      overflow-x: auto;
+    }
+    .page-tab {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      padding: 15px 20px;
+      border-bottom: 2px solid transparent;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+    .page-tab:hover { color: var(--ink); }
+    .page-tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+    header {
+      background: var(--paper-2);
+      border-bottom: 1px solid var(--rule);
+      padding: 52px 48px 44px;
+    }
+    .header-discipline {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .header-discipline::before {
+      content: '';
+      display: block;
+      width: 24px;
+      height: 1px;
+      background: var(--accent);
+    }
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3.4rem);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.5px;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+    .header-desc {
+      font-size: 15px;
+      color: var(--ink-soft);
+      max-width: 620px;
+      line-height: 1.75;
+    }
+    main { max-width: 1100px; margin: 0 auto; padding: 56px 48px; }
+
+    /* Topics */
+    .topics-section { margin-bottom: 60px; }
+    .block-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--ink);
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 28px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+    }
+    .block-title span {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      color: var(--ink-muted);
+      font-weight: 400;
+    }
+    .topics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      background: var(--rule);
+      border: 1px solid var(--rule);
+    }
+    .topic-item {
+      background: var(--paper-2);
+      padding: 22px 24px;
+      transition: background 0.15s;
+    }
+    .topic-item:hover { background: var(--paper); }
+    .topic-num {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      color: var(--accent);
+      margin-bottom: 8px;
+      opacity: 0.7;
+    }
+    .topic-item h3 { font-size: 14px; font-weight: 500; margin-bottom: 5px; color: var(--ink); }
+    .topic-item p { font-size: 12.5px; color: var(--ink-muted); line-height: 1.55; }
+
+    /* Fiches */
+    .fiches-section { margin-top: 0; }
+    .fiche-card {
+      background: var(--paper-2);
+      border: 1px solid var(--rule);
+      border-top: 3px solid var(--accent);
+      padding: 32px 36px;
+      margin-bottom: 16px;
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+    .fiche-card:hover {
+      box-shadow: 0 4px 24px rgba(15,25,35,0.08);
+      transform: translateY(-1px);
+    }
+    .fiche-meta {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .fiche-tag {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      padding: 3px 10px;
+      border-radius: 2px;
+    }
+    .fiche-date {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+    .fiche-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 14px;
+      line-height: 1.35;
+    }
+    .fiche-card p { font-size: 14px; color: var(--ink-soft); line-height: 1.85; }
+    .fiche-card strong { color: var(--ink); font-weight: 500; }
+    .fiche-card code {
+      font-family: 'DM Mono', monospace;
+      font-size: 12.5px;
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      padding: 2px 7px;
+      border-radius: 2px;
+      color: var(--accent);
+    }
+
+    /* Empty state */
+    .empty-state {
+      background: var(--paper-2);
+      border: 1px solid var(--rule);
+      padding: 72px 48px;
+      text-align: center;
+    }
+    .empty-state h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+    .empty-state p { font-size: 14px; color: var(--ink-muted); line-height: 1.7; }
+
+    /* How-to */
+    .howto {
+      background: var(--ink);
+      padding: 36px;
+      margin-top: 48px;
+    }
+    .howto-title {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.4);
+      margin-bottom: 20px;
+    }
+    .howto pre {
+      font-family: 'DM Mono', monospace;
+      font-size: 12.5px;
+      color: rgba(255,255,255,0.75);
+      line-height: 2;
+      white-space: pre-wrap;
+      overflow-x: auto;
+    }
+    .howto pre .hl { color: #7dd3fc; }
+
+    footer {
+      background: var(--ink);
+      color: rgba(255,255,255,0.4);
+      padding: 28px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      flex-wrap: wrap;
+      gap: 10px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+    footer a { color: rgba(255,255,255,0.5); text-decoration: none; }
+    footer a:hover { color: rgba(255,255,255,0.8); }
+    footer strong { color: rgba(255,255,255,0.75); }
+
+    @media (max-width: 900px) {
+      .topics-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .topbar, nav.breadcrumb, .page-tabs, header, main, footer { padding-left: 20px; padding-right: 20px; }
+      .topics-grid { grid-template-columns: 1fr; }
+    }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <span>BTS SIO — Option SISR &nbsp;·&nbsp; <strong>SISR — Solutions d'Infrastructure</strong></span>
+  <span>Révisions 2025</span>
+</div>
+
+<nav class="breadcrumb">
+  <a href="../index.html">Accueil</a>
+  <span class="sep">/</span>
+  <span class="current">SISR — Solutions d'Infrastructure</span>
+</nav>
+
+<div class="page-tabs">
+  <a class="page-tab" href="../index.html">Accueil</a>
+  <a class="page-tab" href="cge.html">CGE</a>
+  <a class="page-tab" href="maths.html">Mathématiques</a>
+  <a class="page-tab" href="anglais.html">Anglais</a>
+  <a class="page-tab" href="cybersecurite.html">Cybersécurité</a>
+  <a class="page-tab" href="cejm.html">CEJM</a>
+  <a class="page-tab active" href="sisr.html">SISR</a>
+</div>
+
+<header>
+  <div class="header-discipline">Option Principale BTS SIO</div>
+  <h1>SISR — Solutions d'Infrastructure</h1>
+  <p class="header-desc">Administration des systèmes et réseaux, virtualisation, services réseau, supervision et sécurité des infrastructures.</p>
+</header>
+
+<main>
+
+  <div class="topics-section">
+    <div class="block-title">
+      Thèmes du programme
+      <span>6 thèmes</span>
+    </div>
+    <div class="topics-grid">
+    <div class="topic-item">
+      <div class="topic-num">01</div>
+      <h3>Réseaux & Protocoles</h3>
+      <p>Modèle OSI/TCP-IP, IPv4/IPv6/CIDR, VLAN 802.1Q, routage OSPF, STP.</p>
+    </div>
+    <div class="topic-item">
+      <div class="topic-num">02</div>
+      <h3>Systèmes d'exploitation</h3>
+      <p>Linux (systemd, droits UNIX, cron), Windows Server, Active Directory, GPO.</p>
+    </div>
+    <div class="topic-item">
+      <div class="topic-num">03</div>
+      <h3>Services réseau</h3>
+      <p>DNS, DHCP, HTTP/S, FTP, SMTP, LDAP — configuration et dépannage avancé.</p>
+    </div>
+    <div class="topic-item">
+      <div class="topic-num">04</div>
+      <h3>Virtualisation & Cloud</h3>
+      <p>VMware ESXi, Hyper-V, Proxmox, Docker, Kubernetes, IaaS/PaaS/SaaS.</p>
+    </div>
+    <div class="topic-item">
+      <div class="topic-num">05</div>
+      <h3>Supervision & PRA</h3>
+      <p>Nagios, Zabbix, SNMP v2/v3, plan de sauvegarde, continuité d'activité (PCA).</p>
+    </div>
+    <div class="topic-item">
+      <div class="topic-num">06</div>
+      <h3>Scripting & Automatisation</h3>
+      <p>Bash, PowerShell, Python, Ansible — automatisation des tâches d'admin.</p>
+    </div>
+    </div>
+  </div>
+
+  <div class="fiches-section">
+    <div class="block-title">
+      Mes fiches de révision
+      <span>0 fiche</span>
+    </div>
+
+    <!-- ================================================================
+         ZONE DE TES FICHES
+         Colle ici tes blocs <div class="fiche-card"> ...
+         ================================================================ -->
+
+    <div class="empty-state">
+      <h3>Aucune fiche pour l'instant</h3>
+      <p>Ajoute tes premières fiches dans le HTML.<br>Consulte le guide ci-dessous.</p>
+    </div>
+
+  </div>
+
+  <div class="howto">
+    <div class="howto-title">Guide — Ajouter une fiche</div>
+    <pre><span class="hl">1.</span> Ouvre  pages/sisr.html  dans VS Code
+
+<span class="hl">2.</span> Cherche le commentaire :
+   &lt;!-- ZONE DE TES FICHES --&gt;
+
+<span class="hl">3.</span> Colle ce bloc AVANT &lt;div class="empty-state"&gt; :
+
+&lt;div class="fiche-card"&gt;
+  &lt;div class="fiche-meta"&gt;
+    &lt;span class="fiche-tag"&gt;Thème&lt;/span&gt;
+    &lt;span class="fiche-date"&gt;JJ/MM/AAAA&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;h3&gt;Titre de la fiche&lt;/h3&gt;
+  &lt;p&gt;
+    &lt;strong&gt;Définition :&lt;/strong&gt; ton texte ici...&lt;br&gt;
+    &lt;strong&gt;À retenir :&lt;/strong&gt; point clé...
+  &lt;/p&gt;
+&lt;/div&gt;
+
+<span class="hl">4.</span> Supprime &lt;div class="empty-state"&gt; quand tu as des fiches
+
+<span class="hl">5.</span> Publie :  git add . &amp;&amp; git commit -m "fiche sisr" &amp;&amp; git push</pre>
+  </div>
+
+</main>
+
+<footer>
+  <span><strong>BTS SIO SISR</strong> — SISR — Solutions d'Infrastructure</span>
+  <a href="../index.html">← Retour à l'accueil</a>
+</footer>
+
+</body>
+</html>
